@@ -41,7 +41,7 @@ public static class Startup
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         services.AddDbContext<GameContext>(options =>
         {
-            ConfigurationHelper.ConfigureDbContextOptions(options, connectionString);
+            ConfigurationHelper.ConfigureDbContextOptions(options, connectionString!);
         });
 
 

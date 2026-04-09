@@ -16,8 +16,8 @@ namespace ConsoleRpgEntities.Models.Rooms
     public class Room
     {
         public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
 
         // ===========================================
         // DIRECTIONAL EXIT FOREIGN KEYS
@@ -36,10 +36,10 @@ namespace ConsoleRpgEntities.Models.Rooms
         // These let you access the actual Room objects, not just their IDs.
         // Example: room.NorthRoom?.Name gives you the name of the room to the north.
 
-        public virtual Room NorthRoom { get; set; }
-        public virtual Room SouthRoom { get; set; }
-        public virtual Room EastRoom { get; set; }
-        public virtual Room WestRoom { get; set; }
+        public virtual Room? NorthRoom { get; set; }
+        public virtual Room? SouthRoom { get; set; }
+        public virtual Room? EastRoom { get; set; }
+        public virtual Room? WestRoom { get; set; }
 
         // ===========================================
         // ENTITIES IN THIS ROOM

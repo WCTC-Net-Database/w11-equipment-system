@@ -17,7 +17,7 @@ namespace ConsoleRpgEntities.Data
 
             // Build options
             var optionsBuilder = new DbContextOptionsBuilder<GameContext>();
-            ConfigurationHelper.ConfigureDbContextOptions(optionsBuilder, connectionString);
+            ConfigurationHelper.ConfigureDbContextOptions(optionsBuilder, connectionString!);
 
             // Create and return the context
             return new GameContext(optionsBuilder.Options);

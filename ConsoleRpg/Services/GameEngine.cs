@@ -12,8 +12,8 @@ public class GameEngine
     private readonly MenuManager _menuManager;
     private readonly OutputManager _outputManager;
 
-    private IPlayer _player;
-    private IMonster _goblin;
+    private IPlayer? _player;
+    private IMonster? _goblin;
 
     public GameEngine(GameContext context, MenuManager menuManager, OutputManager outputManager)
     {
@@ -65,15 +65,15 @@ public class GameEngine
     {
         if (_goblin is ITargetable targetableGoblin)
         {
-            _player.Attack(targetableGoblin);
-            _player.UseAbility(_player.Abilities.First(), targetableGoblin);
+            _player?.Attack(targetableGoblin);
+            _player?.UseAbility(_player.Abilities.First(), targetableGoblin);
         }
     }
 
     private void SetupGame()
     {
         _player = _context.Players.OfType<Player>().FirstOrDefault();
-        _outputManager.WriteLine($"{_player.Name} has entered the game.", ConsoleColor.Green);
+        _outputManager.WriteLine($"{_player?.Name} has entered the game.", ConsoleColor.Green);
 
         // Load monsters into random rooms 
         LoadMonsters();
