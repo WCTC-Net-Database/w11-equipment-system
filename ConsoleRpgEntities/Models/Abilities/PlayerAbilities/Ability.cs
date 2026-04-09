@@ -10,7 +10,7 @@ namespace ConsoleRpgEntities.Models.Abilities.PlayerAbilities
         public string Description { get; set; } = string.Empty;
         public string AbilityType { get; set; } = string.Empty;
 
-        public virtual IEnumerable<Player> Players { get; set; }
+        public virtual ICollection<Player> Players { get; set; }
 
         protected Ability()
         {
